@@ -718,6 +718,64 @@ html.gate-on #gate{display:flex}
 .gsp{width:34px;height:34px;border:3px solid var(--bd);border-top-color:var(--red);border-radius:50%;animation:gspin .8s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gsp{animation-duration:2.4s}}
+/* ===== Sign-in redesign (always dark, Popeyes orange) ===== */
+#gate{--tx:#fff;--mu:#d2c2b4;--bd:rgba(255,255,255,.22);--in:rgba(255,255,255,.07);--red:#FF7A00;color:#fff;
+background:radial-gradient(90% 42% at 88% 0%,rgba(255,122,0,.24),transparent 62%),radial-gradient(80% 38% at 0% 38%,rgba(255,122,0,.16),transparent 62%),linear-gradient(180deg,#2b170c 0%,#1b100a 48%,#120b08 100%);
+padding:calc(26px + env(safe-area-inset-top,0px)) 20px calc(30px + env(safe-area-inset-bottom,0px))}
+#gate .gw{max-width:420px;position:relative;z-index:2}
+#gate .gbg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#gate .gbg>*{position:absolute}
+#gate .grs{left:-34px;top:86px;width:170px;opacity:.36;transform:rotate(-8deg)}
+#gate .gcrown{left:30px;top:40px;width:66px;opacity:.6;transform:rotate(-14deg)}
+#gate .gbt{right:16px;top:62px;font:italic 700 27px/1.05 'Segoe Script','Brush Script MT','Snell Roundhand','Apple Chancery',cursive;color:rgba(255,138,0,.4);transform:rotate(-9deg);text-align:left}
+#gate .gstar{right:58px;top:26px;width:24px;height:24px;opacity:.5}
+#gate .gsw1{left:-22%;top:176px;width:80%;height:46px;border-radius:40px;background:rgba(255,122,0,.16);transform:rotate(18deg)}
+#gate .gsw2{right:-30%;top:-8px;width:72%;height:52px;border-radius:40px;background:rgba(255,122,0,.14);transform:rotate(-12deg)}
+#gate .gsparks{left:20px;bottom:104px;width:54px;height:54px}
+#gate .gwave{left:0;right:0;bottom:0;width:100%;height:min(19vh,150px)}
+#gate .gbrand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin:0 0 20px}
+#gate .gbrand>img{height:92px;width:auto;border-radius:0;display:block}
+#gate .gtrow{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+#gate .gtw{position:relative;display:inline-block;padding-bottom:12px}
+#gate .gtw h1{margin:0;font:800 clamp(30px,9.5vw,40px)/1.1 'Montserrat',Arial,Helvetica,sans-serif;letter-spacing:-.01em;color:#fff}
+#gate .gul{position:absolute;left:8%;bottom:0;width:84%;height:10px}
+#gate .gsp2{width:26px;height:26px;flex:none}
+#gate .gbrand small{display:block;margin-top:8px;font-size:15px;font-weight:500;color:#eadccf}
+#gate .gc{padding:22px 20px 18px;border-radius:26px;border:1px solid rgba(255,138,0,.55);background:linear-gradient(160deg,rgba(62,41,31,.84),rgba(33,21,16,.88));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 36px rgba(255,122,0,.14)}
+#gate .ghead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+#gate .gav{flex:none;width:54px;height:54px;border-radius:50%;background:#FF7A00;display:grid;place-items:center;box-shadow:0 4px 14px rgba(255,122,0,.4)}
+#gate .gav svg{width:28px;height:28px;color:#2a1608}
+#gate .gh{margin:0;font:800 28px/1.1 'Montserrat',Arial,Helvetica,sans-serif;color:#fff}
+#gate .ghead .hint{margin:5px 0 0;font-size:14px;line-height:1.3;color:#dccdbf}
+#gate .gc>.hint{font-size:14px;color:#dccdbf}
+#gate form label{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-size:15px;font-weight:700;color:#fff}
+#gate form label svg{width:20px;height:20px;flex:none}
+#gate input{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-size:16px}
+#gate input::placeholder{color:#a99a8c}
+#gate input:focus{outline:0;border-color:#FF8A00;box-shadow:0 0 0 3px rgba(255,138,0,.25)}
+#gate input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:0 0 0 1000px #3b2a20 inset}
+#gate .gpw input{padding-right:58px}
+#gate .gsh{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:none;border:0;color:#eadccf;font-weight:400}
+#gate .gsh svg{width:24px;height:24px}
+#gate .gsh .eo{display:none}
+#gate .gsh[aria-pressed=true] .eo{display:block}
+#gate .gsh[aria-pressed=true] .ec{display:none}
+#gate .gshow{display:block;width:auto;min-height:0;margin:6px 0 0 auto;padding:4px 2px;background:none;border:0;color:#FF8A00;font-weight:600;font-size:15px;text-decoration:underline}
+#gate button[type=submit]{margin-top:18px;min-height:58px;border-radius:18px;border:0;background:linear-gradient(180deg,#FF8E0A,#F46A00);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 22px rgba(255,122,0,.38),inset 0 1px 0 rgba(255,255,255,.35)}
+#gate button[type=submit] svg{width:26px;height:26px;flex:none}
+#gate button[type=submit]:active{transform:translateY(1px)}
+#gate .gor{display:flex;align-items:center;gap:14px;margin:20px 0 6px;color:#dccdbf;font-size:15px}
+#gate .gor::before,#gate .gor::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
+#gate .glinks{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}
+#gate .lk{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;width:auto;min-height:48px;padding:8px 2px;background:none;border:0;color:#FF8A00;font-weight:600;font-size:14px;white-space:nowrap}
+#gate .lk svg{width:20px;height:20px;flex:none}
+#gate .gsep{width:1px;height:28px;background:rgba(255,255,255,.22);flex:none}
+#gate .gc>button,#gate .gacts button{min-height:50px;border-radius:16px;font-weight:800;margin-top:14px}
+#gate .gc>button.c,#gate .gacts button.c{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff}
+#gate .gacts{margin-top:6px}
+#gate .gerr{margin-top:14px;border-radius:12px}
+@media(max-width:370px){#gate .gbt{display:none}}
+@media(max-width:380px){#gate .lk{font-size:12.5px;gap:4px}#gate .lk svg{width:16px;height:16px}#gate .gh{font-size:25px}}
 .sstat{font-size:13px;color:var(--mu);margin:-4px 0 10px;display:flex;align-items:center;gap:8px}
 .sstat::before{content:"";width:9px;height:9px;border-radius:50%;background:#2e9e5b;flex:none}
 .sstat[data-s=saving]::before{background:var(--gold)}
