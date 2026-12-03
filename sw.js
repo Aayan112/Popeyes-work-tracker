@@ -1,7 +1,7 @@
 /* Popeyes Work Tracker service worker: app shell works offline after the first visit.
    Bump VERSION whenever you deploy a new index.html so phones pick it up.
    Supabase API calls (*.supabase.co) are never cached: only the app files, fonts and the pinned auth library. */
-const VERSION='wt-v3',SHELL=['./','index.html','supabase-config.js','supabase-sync.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const VERSION='wt-v4',SHELL=['./','index.html','supabase-config.js','supabase-sync.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
