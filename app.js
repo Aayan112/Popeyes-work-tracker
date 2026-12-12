@@ -315,7 +315,7 @@ function title(sel){
  return l?l.textContent.replace(/\s*\(.*?\)\s*/g,' ').trim():'Choose an option';
 }
 function close(){
- if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';
+ if(!ov)return;(window.WTM?WTM.leave(ov):ov.remove());ov=null;document.documentElement.style.overflow='';
  document.removeEventListener('keydown',onKey,true);
  if(cur){cur.btn.setAttribute('aria-expanded','false');try{cur.btn.focus({preventScroll:true})}catch(e){}cur=null}
 }
@@ -466,7 +466,7 @@ var vd=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
 Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get:function(){return vd.get.call(this)},set:function(v){vd.set.call(this,v);if(this._dr)this._dr()}});
 var ov=null,cur=null;
 function close(){
- if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';
+ if(!ov)return;(window.WTM?WTM.leave(ov):ov.remove());ov=null;document.documentElement.style.overflow='';
  document.removeEventListener('keydown',onKey,true);
  if(cur){cur.btn.setAttribute('aria-expanded','false');try{cur.btn.focus({preventScroll:true})}catch(e){}cur=null}
 }

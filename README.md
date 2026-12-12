@@ -8,10 +8,10 @@ Installable web app for tracking shifts, pay and payday. Data is stored in Supab
 |---|---|
 | `index.html` | Page markup |
 | `styles.css` | All app styles |
-| `fonts.css` | Embedded fonts |
 | `init.js` | Theme and loading state, runs first |
 | `assets.js` | Embedded day-off images |
 | `app.js` | App logic |
+| `motion.js` | Springs, gestures and press feedback (no dependencies) |
 | `supabase-config.js` | Your Supabase URL and anon key (not in this package) |
 | `supabase-sync.js` | Sign-in and cloud sync |
 | `sw.js` | Offline caching |

@@ -1,4 +1,4 @@
-const VERSION='wt-v5',SHELL=['./','index.html','styles.css','fonts.css','init.js','assets.js','app.js','supabase-config.js','supabase-sync.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const VERSION='wt-v6',SHELL=['./','index.html','styles.css','init.js','assets.js','app.js','motion.js','supabase-config.js','supabase-sync.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
