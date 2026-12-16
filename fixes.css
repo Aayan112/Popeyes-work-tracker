@@ -58,22 +58,19 @@ h4.w{margin:8px 0 0;font-size:15px}
 .tsl .pv i{flex:1;border-radius:7px;background:var(--bd)}
 .tsl .pv-spot i{background:#b34a00}
 /* spotlight design: one solid card */
-.exp{display:none}
 :root[data-top=spot][data-theme] .top{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:0;margin:12px 0;border:0;border-radius:24px;background:#b34a00;position:relative;isolation:isolate}
 :root[data-top=spot] .top::after{content:"";position:absolute;z-index:-1;right:-34px;top:8px;width:210px;height:150px;background:var(--mark) center/contain no-repeat;mix-blend-mode:multiply;opacity:.14;pointer-events:none}
-:root[data-top=spot][data-theme] .top .card{display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 22px 14px}
+:root[data-top=spot][data-theme] .top .card{display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:18px 20px 14px}
 :root[data-top=spot][data-theme] .top :is(.lb,.big,small,.cr){color:#fff!important}
 :root[data-top=spot] .top .ico{display:none}
 :root[data-top=spot][data-theme] .top .lb{font-size:14px;font-weight:500}
 :root[data-top=spot][data-theme] .top .gold .big{font-size:44px;margin:6px 0}
 :root[data-top=spot][data-theme] .top small.cr{font-size:14px}
 :root[data-top=spot] .top .cr::before{display:none}
-:root[data-top=spot][data-theme] .top .card+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;margin:0 22px;padding:14px 0 20px;border-top:1px solid rgba(255,255,255,.35)}
+:root[data-top=spot][data-theme] .top .card+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;margin:0 20px;padding:14px 0 18px;border-top:1px solid rgba(255,255,255,.35)}
 :root[data-top=spot] .top .card+.card .lb{grid-area:1/1}
 :root[data-top=spot][data-theme] .top #npa{grid-area:2/1;font-size:14px}
 :root[data-top=spot][data-theme] .top #np{grid-area:1/2/3/3;font-size:24px;color:#ffc94d!important;text-transform:none}
-:root[data-top=spot] #npa .for{display:none}
-:root[data-top=spot] #npa .exp{display:inline}
 
 /* order ticket: paper slip, torn bottom edge */
 :root[data-top=ticket][data-theme] .top{grid-template-columns:minmax(0,1fr)!important;gap:0;margin:12px 0;padding:6px 20px 16px;border:0;border-radius:6px 6px 0 0;background:#fff8ea;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
@@ -90,7 +87,21 @@ h4.w{margin:8px 0 0;font-size:15px}
 :root[data-top=count][data-theme] .top .card{display:block;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
 :root[data-top=count] .top .ico{display:none}
 :root[data-top=count][data-theme] .top .gold .big{font-size:38px}
-:root[data-top=count] .top .gold::after{content:"";display:block;height:12px;margin:12px 0 16px;border-radius:9px;background:linear-gradient(90deg,var(--red) calc(var(--p,0)*100%),var(--bd) 0)}
-:root[data-top=count] .top::after{content:attr(data-left);justify-self:start;margin-top:10px;padding:5px 12px;border-radius:99px;background:var(--red);color:var(--card);font-size:13px;font-weight:700}
 .tsl .pv-ticket i{background:#fff8ea;border:1px solid #c9b89a;border-bottom:4px dashed #c9b89a}
 .tsl .pv-count i{background:linear-gradient(var(--red),var(--red)) 8px 26px/55% 6px no-repeat,var(--bd)}
+/* shared across all designs */
+.top #np{text-transform:none!important}
+.top .cr::before{display:none!important}
+:root[data-theme] .top #npa .exa{display:block;font-size:17px;font-weight:800;color:var(--tx);line-height:1.35}
+:root[data-theme] .top #npa .for{display:block;font-size:12px}
+:root[data-top=spot][data-theme] .top #npa .exa{color:#fff;font-size:18px}
+:root[data-top=ticket][data-theme] .top #npa .exa{color:#2b2018}
+:root[data-top] .hd{border-radius:22px!important}
+/* countdown only */
+.top .cnt,.top #cleft{display:none!important}
+:root[data-top=count] .top .cnt{display:block!important;margin:12px 0 16px;font-size:12px;color:var(--mu)}
+:root[data-top=count] #cbar{height:10px;margin-bottom:6px;border-radius:9px;background:linear-gradient(90deg,var(--red) calc(var(--p,0)*100%),var(--bd) 0)}
+:root[data-top=count][data-theme] .top .card+.card .tx{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+:root[data-top=count] .top .card+.card :is(.lb,#npa){grid-column:1/-1}
+:root[data-top=count] .top #cleft{display:block!important;font-size:13px;color:var(--mu)}
+:root[data-top=count][data-theme] .top #np{grid-column:1}
