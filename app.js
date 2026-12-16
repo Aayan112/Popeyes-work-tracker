@@ -39,6 +39,7 @@ function render(){S.sh.forEach(r=>{if(r.col==null)r.col=1});$('norate').hidden=S
  const np=cand.find(c=>per(c).pay>=td)||cand[2],pp=per(np);
  $('cur').textContent=M(sum(G[cs0]||[]));$('curp').textContent=`${md(cs0)} – ${md(per(cs0).end)}`;
  $('np').textContent=fd(pp.pay).replace(/, \d{4}/,'');$('npa').innerHTML=M(sum(G[np]||[]))+`<span class="for"> for ${md(np)} – ${md(per(np).end)}</span><span class="exp"> expected</span>`;
+ {const t=document.querySelector('.top'),n=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),left=n(td,pp.pay);t.style.setProperty('--p',Math.min(1,(n(cs0,td)+1)/(n(cs0,per(cs0).end)+1)));t.dataset.left=left<=0?'Payday today':left===1?'1 day to go':left+' days to go'}
  $('list').innerHTML=Object.keys(G).sort().reverse().map(cs=>{const p=per(cs),a=G[cs];
   return `<button type="button" class="sm cocard" data-cs="${cs}" onclick="openCo('${cs}')" aria-label="Open cut-off ${coTitle(cs)}">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} day${a.length===1?'':'s'} · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}${CO_GO}</span></button>`}).join('')||'<div class="card">No shifts yet.</div>';
  renderCo();

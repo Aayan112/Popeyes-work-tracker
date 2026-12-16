@@ -44,5 +44,5 @@ var v=a.join(', ')||'Lateness, overtime, holiday pay';if(out.textContent!==v)out
 // Top card design: 'split' (default) or 'spot', kept per device
 (function(){var r=document.documentElement;
 function mark(){var v=r.getAttribute('data-top')||'split';document.querySelectorAll('.tsl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
-window.setTop=function(v){v==='spot'?r.setAttribute('data-top','spot'):r.removeAttribute('data-top');try{localStorage.setItem('wt-top',v)}catch(e){}mark();toast('Design saved','')};
+window.setTop=function(v){v!=='split'?r.setAttribute('data-top',v):r.removeAttribute('data-top');try{localStorage.setItem('wt-top',v)}catch(e){}mark();toast('Design saved','')};
 var l=document.querySelector('.hd img'),t=document.querySelector('.top');if(l)t.style.setProperty('--mark','url("'+l.src+'")');mark()})();
