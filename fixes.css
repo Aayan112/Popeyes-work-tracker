@@ -129,3 +129,6 @@ h4.w{margin:calc(8px*var(--den,1)) 0 0;font-size:calc(15px*var(--fs,1))}
 :root[data-caps] :is(body,body *,#_){text-transform:uppercase!important}
 :root[data-caps] :is(input,textarea,#_){text-transform:none!important}
 :root[data-caps] :is(input,textarea,#_)::placeholder{text-transform:uppercase}
+/* order ticket, light mode: outline sits on a wrapper so the torn-edge mask can't cut it off */
+.tkw{display:contents}
+:root[data-top=ticket][data-theme=light] .tkw{display:flow-root;filter:drop-shadow(1px 0 0 #cbae88) drop-shadow(-1px 0 0 #cbae88) drop-shadow(0 1px 0 #cbae88) drop-shadow(0 -1px 0 #cbae88) drop-shadow(0 4px 6px rgba(70,40,10,.12))}
