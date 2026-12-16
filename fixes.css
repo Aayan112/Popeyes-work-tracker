@@ -125,3 +125,7 @@ h4.w{margin:calc(8px*var(--den,1)) 0 0;font-size:calc(15px*var(--fs,1))}
 #ui input[type=color]{width:56px;height:44px;padding:4px}
 #ui label{display:block;margin:14px 0 6px;font-weight:600}
 #ui .prev{padding:12px;border:1px dashed var(--bd);border-radius:12px;margin-top:14px}
+/* uppercase everything; typed values stay as typed so emails and backups read correctly */
+:root[data-caps] :is(body,body *,#_){text-transform:uppercase!important}
+:root[data-caps] :is(input,textarea,#_){text-transform:none!important}
+:root[data-caps] :is(input,textarea,#_)::placeholder{text-transform:uppercase}

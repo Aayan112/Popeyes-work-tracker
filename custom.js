@@ -1,6 +1,6 @@
 // System customization: applied before first paint, saved per device
 (function(){
-var R=document.documentElement,K='wt-ui',DEF={font:'default',size:100,space:0,accent:'',density:'comfortable',anim:true};
+var R=document.documentElement,K='wt-ui',DEF={font:'default',size:100,space:0,accent:'',density:'comfortable',anim:true,upper:false};
 var FONTS={system:'system-ui,sans-serif',figtree:"'Figtree',sans-serif",montserrat:"'Montserrat',sans-serif",serif:'Georgia,serif',mono:'ui-monospace,monospace'};
 var mq=matchMedia('(prefers-color-scheme:dark)');
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -17,12 +17,13 @@ function apply(){
  attr('data-font',FONTS[P.font]?P.font:'');FONTS[P.font]?s.setProperty('--uf',FONTS[P.font]):s.removeProperty('--uf');
  attr('data-ls',+P.space?'1':'');s.setProperty('--ls',P.space+'em');
  attr('data-acc',a?'1':'');if(a){s.setProperty('--acc',a);s.setProperty('--solid',solid(a))}else{s.removeProperty('--acc');s.removeProperty('--solid')}
+ attr('data-caps',P.upper?'1':'');
  attr('data-anim',P.anim?'':'off');
 }
 function theme(){return get('bambi-theme')||'system'}
 function mark(){
  if(!document.getElementById('ui'))return;
- var cur={theme:theme(),font:P.font,density:P.density,anim:P.anim?'on':'off'};
+ var cur={theme:theme(),font:P.font,density:P.density,anim:P.anim?'on':'off',upper:P.upper?'on':'off'};
  document.querySelectorAll('#ui [data-k]').forEach(function(b){b.setAttribute('aria-pressed',cur[b.dataset.k]===b.dataset.v)});
  ['size','space'].forEach(function(k){document.getElementById('ui_'+k).value=P[k]});
  document.getElementById('ui_sizev').textContent=P.size+'%';document.getElementById('ui_spacev').textContent=(+P.space).toFixed(2)+' em';
@@ -30,7 +31,7 @@ function mark(){
 }
 function paintTheme(){var t=theme();if(t==='system')t=mq.matches?'dark':'light';R.setAttribute('data-theme',t);var c=document.getElementById('thm');if(c)c.checked=t==='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#130e0a':'#f7f4f0'}
 window.UI={
- set:function(k,v){if(k==='theme'){put('bambi-theme',v==='system'?null:v);paintTheme()}else{P[k]=k==='anim'?v==='on':v;put(K,JSON.stringify(P));apply()}mark()},
+ set:function(k,v){if(k==='theme'){put('bambi-theme',v==='system'?null:v);paintTheme()}else{P[k]=k==='anim'||k==='upper'?v==='on':v;put(K,JSON.stringify(P));apply()}mark()},
  reset:function(){P=Object.assign({},DEF);put(K,null);put('bambi-theme',null);apply();paintTheme();if(window.setTop)setTop('split');mark();if(window.toast)toast('Defaults restored','')}
 };
 apply();
