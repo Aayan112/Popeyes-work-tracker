@@ -41,3 +41,8 @@ if(t[0]&&t[0].value)a.push('Arrived '+t[0].value+':'+(t[1].value||'00').padStart
 ['fot','ff'].forEach(function(i){var e=$(i);if(e.selectedIndex>0)a.push((i==='fot'?'Overtime: ':'Holiday: ')+e.options[e.selectedIndex].text)});
 var v=a.join(', ')||'Lateness, overtime, holiday pay';if(out.textContent!==v)out.textContent=v;m.classList.toggle('set',a.length>0)}
 ['input','change','click'].forEach(function(n){document.addEventListener(n,function(){setTimeout(show,50)},true)});show()})();
+// Top card design: 'split' (default) or 'spot', kept per device
+(function(){var r=document.documentElement;
+function mark(){var v=r.getAttribute('data-top')||'split';document.querySelectorAll('.tsl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+window.setTop=function(v){v==='spot'?r.setAttribute('data-top','spot'):r.removeAttribute('data-top');try{localStorage.setItem('wt-top',v)}catch(e){}mark();toast('Design saved','')};
+var l=document.querySelector('.hd img'),t=document.querySelector('.top');if(l)t.style.setProperty('--mark','url("'+l.src+'")');mark()})();

@@ -50,3 +50,27 @@ h4.w{margin:8px 0 0;font-size:15px}
 :root[data-theme] .more[open]>summary::after{transform:rotate(225deg)}
 .more>.w{margin:0 14px 12px}
 .more[open]>summary{border-bottom:1px solid var(--bd);margin-bottom:12px}
+
+/* settings picker */
+.tsl button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;background:var(--in)!important;color:var(--tx)!important;border:2px solid var(--bd)!important;box-shadow:none!important}
+.tsl button[aria-pressed=true]{border-color:var(--red)!important}
+.tsl .pv{display:flex;gap:4px;width:100%;height:40px}
+.tsl .pv i{flex:1;border-radius:7px;background:var(--bd)}
+.tsl .pv-spot i{background:#b34a00}
+/* spotlight design: one solid card */
+.exp{display:none}
+:root[data-top=spot][data-theme] .top{grid-template-columns:minmax(0,1fr)!important;gap:0;padding:0;margin:12px 0;border:0;border-radius:24px;background:#b34a00;position:relative;isolation:isolate}
+:root[data-top=spot] .top::after{content:"";position:absolute;z-index:-1;right:-34px;top:8px;width:210px;height:150px;background:var(--mark) center/contain no-repeat;mix-blend-mode:multiply;opacity:.14;pointer-events:none}
+:root[data-top=spot][data-theme] .top .card{display:block;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px 22px 14px}
+:root[data-top=spot][data-theme] .top :is(.lb,.big,small,.cr){color:#fff!important}
+:root[data-top=spot] .top .ico{display:none}
+:root[data-top=spot][data-theme] .top .lb{font-size:14px;font-weight:500}
+:root[data-top=spot][data-theme] .top .gold .big{font-size:44px;margin:6px 0}
+:root[data-top=spot][data-theme] .top small.cr{font-size:14px}
+:root[data-top=spot] .top .cr::before{display:none}
+:root[data-top=spot][data-theme] .top .card+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;margin:0 22px;padding:14px 0 20px;border-top:1px solid rgba(255,255,255,.35)}
+:root[data-top=spot] .top .card+.card .lb{grid-area:1/1}
+:root[data-top=spot][data-theme] .top #npa{grid-area:2/1;font-size:14px}
+:root[data-top=spot][data-theme] .top #np{grid-area:1/2/3/3;font-size:24px;color:#ffc94d!important;text-transform:none}
+:root[data-top=spot] #npa .for{display:none}
+:root[data-top=spot] #npa .exp{display:inline}
