@@ -19,3 +19,17 @@ h4.w{margin:8px 0 0;font-size:15px}
 :root[data-theme="light"] #gate :is(h1,h2,p,label,small,span,input,.gw>*:not(.gc)){color:#2b2018!important}
 :root[data-theme="light"] #gate input{background:#f5eee7!important}
 :root[data-theme="light"] #gate :is(.gc button:not([type=submit]),a){color:#b34a00!important}
+/* overflow fixes */
+.top{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.top .card{min-width:0}
+.top .tx{min-width:0;flex:1}
+.top .big{font-size:clamp(17px,5.4vw,24px)!important;white-space:nowrap}
+@media(max-width:439px){.top .ico{display:none!important}}
+.sh .sc{min-width:0}
+:has(>.sb){flex-wrap:wrap;row-gap:8px}
+.sh .sb{margin-left:auto;gap:8px}
+.sh .sb button{min-width:40px!important;width:40px;height:40px;min-height:40px;flex:none}
+.top .card{padding:12px 10px!important}
+.top .big{font-size:clamp(15px,4.8vw,24px)!important;letter-spacing:-.01em}
+@media(max-width:439px){.cocard{padding-left:12px!important;padding-right:10px!important;gap:8px!important}.cocard .pill{padding-left:10px!important;padding-right:8px!important;font-size:14px!important;white-space:nowrap}.cocard b{font-size:15px}}
+@media(max-width:380px){.top .big{font-size:4vw!important}}
