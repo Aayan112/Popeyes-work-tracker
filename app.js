@@ -190,7 +190,7 @@ function shTog(id,want,quiet){
  const tg=el.querySelector('.tgl');tg.setAttribute('aria-expanded',String(!hide));tg.setAttribute('aria-label',shLbl(r));
  const h1=el.getBoundingClientRect().height,t1=rel(tr),x1=tx.map(rel);
  if(typeof dofFit==='function')dofFit();
- if(matchMedia('(prefers-reduced-motion:reduce)').matches||!el.animate||h0===h1){sync();return}
+ if(document.documentElement.dataset.anim==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches||!el.animate||h0===h1){sync();return}
  const kb=bx?(hide?(bx.style.display='block',bk()):bk()):null;
  let xe;
  if(hide){el.classList.remove('collapsed');el.style.height=h1+'px';xe=tx.map(rel);el.style.height=''}
