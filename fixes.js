@@ -8,7 +8,7 @@ document.body.appendChild(d);var t=d.querySelector('textarea'),m=d.querySelector
 t.oninput=function(){var v;try{v=JSON.parse(t.value)}catch(e){}var ok=v&&Array.isArray(v.sh);b[1].disabled=!ok;m.textContent=ok?'Found '+v.sh.length+' saved entries.':t.value?'This isn’t a complete backup.':''};
 b[0].onclick=function(){d.close()};b[1].onclick=function(){var v=t.value;d.close();ld(v)};d.onclose=function(){d.remove()};d.showModal()};
 // Add shift: optional fields go under "More options"
-var more=document.createElement('details');more.className='w more';more.innerHTML='<summary>More options: lateness, overtime, holiday</summary>';
+var more=document.createElement('details');more.className='w more';more.innerHTML='<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span><b>More options</b><small></small></span></summary>';
 $('fa').closest('.g').appendChild(more);['fa','fot','ff'].forEach(function(i){more.appendChild($(i).closest('.w'))});
 ['fs'].forEach(function(i){$(i).parentNode.querySelector('label').textContent+=' (required)';$(i).setAttribute('aria-required','true')});
 [['sp','Premiums'],['ld','Deductions'],['p1','Paydays']].forEach(function(x){var w=$(x[0]).parentNode,h=document.createElement('h4');h.className='w';h.textContent=x[1];w.parentNode.insertBefore(h,w)});
@@ -29,3 +29,15 @@ var p=0;new MutationObserver(function(m){
  if(!p)p=requestAnimationFrame(function(){p=0;a11y()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 a11y();
 })();
+// Shrink each top-card amount until it fits its card; wrap only if 13px is still too wide
+(function(){var els=[$('cur'),$('np')];
+function fit(){els.forEach(function(e){e.classList.remove('wrap');e.style.fontSize='';if(!e.clientWidth)return;var s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>13)e.style.setProperty('font-size',(s-=.5)+'px','important');if(e.scrollWidth>e.clientWidth)e.classList.add('wrap')})}
+var mo=new MutationObserver(fit);els.forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});
+new ResizeObserver(fit).observe(document.querySelector('.top'));if(document.fonts)document.fonts.ready.then(fit);fit()})();
+// Closed row shows what is set inside, so nothing hidden affects pay unnoticed
+(function(){var m=document.querySelector('.more'),out=m.querySelector('small');
+function show(){var a=[],t=$('fa').closest('.w').querySelectorAll('input');
+if(t[0]&&t[0].value)a.push('Arrived '+t[0].value+':'+(t[1].value||'00').padStart(2,'0'));
+['fot','ff'].forEach(function(i){var e=$(i);if(e.selectedIndex>0)a.push((i==='fot'?'Overtime: ':'Holiday: ')+e.options[e.selectedIndex].text)});
+var v=a.join(', ')||'Lateness, overtime, holiday pay';if(out.textContent!==v)out.textContent=v;m.classList.toggle('set',a.length>0)}
+['input','change','click'].forEach(function(n){document.addEventListener(n,function(){setTimeout(show,50)},true)});show()})();
