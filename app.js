@@ -2,7 +2,7 @@
 const K='popeyes_tracker_v1',$=id=>document.getElementById(id),P2=n=>String(n).padStart(2,'0');
 let _ids=Math.floor(Math.random()*1000);const newId=()=>Date.now()*1000+(_ids++%1000);
 const N=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const M=n=>'PHP '+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const M=n=>typeof S!=='undefined'&&!S.rt.length?'Set rate':'₱'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const D=(s,o)=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-US',{...o,timeZone:'UTC'})};
 const fd=s=>D(s,{month:'short',day:'numeric',year:'numeric'}),wd=s=>D(s,{weekday:'short'}),md=s=>D(s,{month:'short',day:'numeric'});
 const hs=h=>(h%12||12)+' '+(h<12?'AM':'PM'),hl=h=>(h%12||12)+':00 '+(h<12?'AM':'PM');
@@ -38,9 +38,9 @@ function render(){S.sh.forEach(r=>{if(r.col==null)r.col=1});$('norate').hidden=S
  const[y,m]=td.split('-').map(Number),pm=m===1?`${y-1}-12`:`${y}-${P2(m-1)}`,cand=[pm+'-16',td.slice(0,7)+'-01',td.slice(0,7)+'-16'];
  const np=cand.find(c=>per(c).pay>=td)||cand[2],pp=per(np);
  $('cur').textContent=M(sum(G[cs0]||[]));$('curp').textContent=`${md(cs0)} – ${md(per(cs0).end)}`;
- $('np').textContent=fd(pp.pay).replace(/, \d{4}/,'');$('npa').textContent=M(sum(G[np]||[]))+' expected';
+ $('np').textContent=fd(pp.pay).replace(/, \d{4}/,'');$('npa').textContent=M(sum(G[np]||[]))+' for '+md(np)+' – '+md(per(np).end);
  $('list').innerHTML=Object.keys(G).sort().reverse().map(cs=>{const p=per(cs),a=G[cs];
-  return `<button type="button" class="sm cocard" data-cs="${cs}" onclick="openCo('${cs}')" aria-label="Open cut-off ${coTitle(cs)}">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} days · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}${CO_GO}</span></button>`}).join('')||'<div class="card">No shifts yet.</div>';
+  return `<button type="button" class="sm cocard" data-cs="${cs}" onclick="openCo('${cs}')" aria-label="Open cut-off ${coTitle(cs)}">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} day${a.length===1?'':'s'} · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}${CO_GO}</span></button>`}).join('')||'<div class="card">No shifts yet.</div>';
  renderCo();
  if(editId){const r=rows.find(x=>x.id===editId);if(r){$('ed_i').value=r.i==null?'':r.i;$('ed_o').value=r.o==null?'':r.o;$('ed_s').value=r.s;$('ed_f').value=r.f;$('eot').value=r.ot||0;edT(false)}}
  const rs_=[...S.rt].sort((a,b)=>a.d<b.d?-1:1),cur=rs_.filter(r=>r.d<=td).pop();
@@ -133,7 +133,7 @@ let openCs=null,coT=null;
 const CO_GO='<svg class="i go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const coTitle=cs=>`${md(cs)} – ${+per(cs).end.slice(8)}, ${cs.slice(0,4)}`;
 function coHTML(cs,a){const p=per(cs);
- return `<div class="co cod" data-cs="${cs}"><div class="sm cohd">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} days · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}</span></div>${statBar(a)}<div class="dhr"><div class="dh">Details</div><div class="dhb">${shAllBtn(a,cs)}<button class="bdb${bd.has(cs)?' on':''}" onclick="togBd('${cs}')">${bd.has(cs)?'Hide summary':'Cut-off summary'}</button></div></div>`
+ return `<div class="co cod" data-cs="${cs}"><div class="sm cohd">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} day${a.length===1?'':'s'} · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}</span></div>${statBar(a)}<div class="dhr"><div class="dh">Details</div><div class="dhb">${shAllBtn(a,cs)}<button class="bdb${bd.has(cs)?' on':''}" onclick="togBd('${cs}')">${bd.has(cs)?'Hide summary':'Cut-off summary'}</button></div></div>`
  +a.slice().reverse().map(r=>r.id===editId?edBox(r):rowH(r)+(bx.has(r.id)?bdBox(r):'')).join('')+(bd.has(cs)?bdSum(a,cs):'')+actBox(cs,sum(a))+`</div>`}
 function renderCo(){if(!openCs)return;const a=GR[openCs];if(!a||!a.length){closeCo();return}$('cob').innerHTML=coHTML(openCs,a)}
 function openCo(cs){if(!GR[cs])return;const o=$('codet');clearTimeout(coT);openCs=cs;bd.delete(cs);GR[cs].forEach(r=>{const x=S.sh.find(q=>q.id===r.id);if(x)x.col=1});save();render();o.scrollTop=0;o.inert=false;o.setAttribute('aria-hidden','false');
@@ -235,7 +235,7 @@ function mark(){S.bk=today();save();render()}
 function dl(){const n=`popeyes-backup-${today()}.json`;try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();a.remove();mark();toast('Backup downloaded',n+' · check your Downloads')}catch(e){toast('Download failed','Try "Copy backup text" instead','err')}}
 async function cp(){const v=JSON.stringify(S);let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
  if(ok){mark();toast('Backup copied','Paste it into Notes or a chat to keep it safe')}else toast('Could not copy','Try "Download backup" instead','err')}
-function pt(){const v=prompt('Paste your backup text here');if(v)ld(v)}
+function pt(){pasteBox()}
 async function ld(txt){let o;try{o=JSON.parse(txt);if(!Array.isArray(o.sh)||!Array.isArray(o.rt))throw 0}catch(e){return toast('Invalid backup',"That isn't a backup from this app",'err')}
  o.act=o.act||{};o.cl=o.cl||S.cl||seedCL();o.clv=1;norm(o);if(!await ask('Restore this backup?',`${o.sh.length} shifts will replace the data on this device.`,'Restore',false))return;S=o;save();render();toast('Backup restored',o.sh.length+' shifts loaded')}
 function rs(f){if(!f)return;const r=new FileReader();r.onload=()=>ld(r.result);r.readAsText(f)}
@@ -244,7 +244,7 @@ const grip=sv('<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"
 function renderCl(){const a=S.cl||[],n=a.filter(x=>x.c).length;
  $('cl').innerHTML=a.map((x,i)=>!ro&&x.id===ed?`<div class="ck ed" data-id="${x.id}"><input id="cedit" value="${esc(x.t)}" maxlength="120" aria-label="Edit item" onkeydown="if(event.key==='Enter')saveCl(${x.id});if(event.key==='Escape')cancelCl()"><button class="x ok" onclick="saveCl(${x.id})" aria-label="Save">${sv('<path d="M5 12.5l4.2 4.2L19 7"/>')}</button><button class="x" onclick="cancelCl()" aria-label="Cancel">${sv('<path d="M6 6l12 12M18 6L6 18"/>')}</button></div>`:ro?`<div class="ck ro${x.id===mv?' mv':''}" data-id="${x.id}"><span class="gr" onpointerdown="dStart(event)" aria-label="Drag to move">${grip}</span><span class="tx">${esc(x.t)}</span><button class="x" onclick="mvCl(${x.id},-1)" ${i?'':'disabled'} aria-label="Move up">${sv('<path d="M6 15l6-6 6 6"/>')}</button><button class="x" onclick="mvCl(${x.id},1)" ${i<a.length-1?'':'disabled'} aria-label="Move down">${sv('<path d="M6 9l6 6 6-6"/>')}</button></div>`
  :`<div class="ck${x.c?' on':''}" data-id="${x.id}" onclick="togCl(${x.id})"><span class="bx">${sv('<path d="M5 12.5l4.2 4.2L19 7"/>')}</span><span class="tx">${esc(x.t)}</span><button class="x" onclick="event.stopPropagation();editCl(${x.id})" aria-label="Edit item">${sv('<path d="M4 20h4L18.5 9.5a2.1 2.1 0 00-3-3L5 17v3zM13.5 8.5l3 3"/>')}</button><button class="x" onclick="event.stopPropagation();delCl(${x.id})" aria-label="Remove item">${IDL}</button></div>`).join('')||'<small>No items yet. Add one below.</small>';
- $('cpt').textContent=`${n} of ${a.length} packed`;$('cpp').textContent=a.length&&n===a.length?'All set':'';$('cpb').style.width=(a.length?n/a.length*100:0)+'%';$('clr').disabled=!n||ro;
+ $('cpt').textContent=`${n} of ${a.length} done`;$('cpp').textContent=a.length&&n===a.length?'All set':'';$('cpb').style.width=(a.length?n/a.length*100:0)+'%';$('clr').disabled=!n||ro;
  $('rob').textContent=ro?'Done':'Reorder';$('rob').classList.toggle('on',ro);$('rob').style.display=a.length>1?'':'none';$('cph').textContent=ro?'Drag the handle or use the arrows':'Tap an item to check it off';const ei=$('cedit');if(ei){ei.focus();ei.setSelectionRange(ei.value.length,ei.value.length)}}
 function editCl(id){ed=id;renderCl()}
 function cancelCl(){ed=null;renderCl()}
@@ -256,7 +256,7 @@ function dStart(e){e.preventDefault();dr=e.currentTarget.closest('.ck');dr.class
  document.addEventListener('pointermove',mf);document.addEventListener('pointerup',uf);document.addEventListener('pointercancel',uf)}
 function dMove(e){if(!dr)return;for(const r of [...$('cl').children]){if(r===dr)continue;const b=r.getBoundingClientRect();if(e.clientY>b.top&&e.clientY<b.bottom){$('cl').insertBefore(dr,e.clientY<b.top+b.height/2?r:r.nextSibling);break}}}
 function dEnd(){if(!dr)return;const ids=[...$('cl').children].map(r=>+r.dataset.id),old=S.cl.map(a=>a.id).join();dr=null;if(ids.join()!==old){S.cl=ids.map(i=>S.cl.find(a=>a.id===i));rc=true;save()}renderCl()}
-function togCl(id){const x=S.cl.find(a=>a.id===id);if(x){x.c=!x.c;save();renderCl();if(x.c&&S.cl.every(a=>a.c))toast('All packed!','Everything on your checklist is checked')}}
+function togCl(id){const x=S.cl.find(a=>a.id===id);if(x){x.c=!x.c;save();renderCl();if(x.c&&S.cl.every(a=>a.c))toast('All done!','Everything on your checklist is checked')}}
 async function delCl(id){const x=S.cl.find(a=>a.id===id);if(!x)return;if(!await ask('Remove this item?',`"${x.t}" will be removed from your checklist.`,'Remove'))return;S.cl=S.cl.filter(a=>a.id!==id);save();renderCl();toast('Item removed',`"${x.t}" was removed from your checklist`)}
 function addCl(){const v=$('cin').value.trim();if(!v)return toast('Type an item first','','err');if(S.cl.some(a=>a.t.toLowerCase()===v.toLowerCase()))return toast('Already on the list',`"${v}" is already in your checklist`,'err');S.cl.push({id:Date.now(),t:v,c:false});$('cin').value='';save();renderCl();toast('Item added',`"${v}" was added to your checklist`)}
 function clearCl(){const n=S.cl.filter(a=>a.c).length;if(!n)return;S.cl.forEach(a=>a.c=false);save();renderCl();toast('Checklist cleared',`${n} item${n>1?'s were':' was'} unchecked and ready for next time`)}

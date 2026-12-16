@@ -1,0 +1,21 @@
+:root[data-theme="light"]{--red:#b34a00}
+.hd{background:#b34a00!important}
+button,.cs-btn,summary,input:not([type=checkbox]):not([type=file]),.seg button{min-height:44px}
+input,textarea,select{font-size:16px!important}
+button[aria-label]{min-width:44px}
+.switch-label{position:relative}.switch-label::after{content:"";position:absolute;inset:-10px}
+.cs-day,.cs-nav{min-width:0}
+#tb{justify-content:center}
+#tb button{max-width:160px}
+#tb button:focus-visible{outline:3px solid var(--red)!important;outline-offset:-3px}
+.more>summary{cursor:pointer;display:flex;align-items:center;font-weight:600}
+h4.w{margin:8px 0 0;font-size:15px}
+#gshow{display:none!important}
+.pb{width:min(92vw,420px);border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--ink)}
+.pb textarea{width:100%;box-sizing:border-box}
+.pb::backdrop{background:rgba(0,0,0,.5)}
+:root[data-theme="light"] #gate{background:#f7f4ef!important}
+:root[data-theme="light"] #gate .gc{background:#fff!important}
+:root[data-theme="light"] #gate :is(h1,h2,p,label,small,span,input,.gw>*:not(.gc)){color:#2b2018!important}
+:root[data-theme="light"] #gate input{background:#f5eee7!important}
+:root[data-theme="light"] #gate :is(.gc button:not([type=submit]),a){color:#b34a00!important}
