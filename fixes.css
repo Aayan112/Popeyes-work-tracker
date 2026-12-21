@@ -155,3 +155,22 @@ dialog.nt::backdrop{background:rgba(0,0,0,.5)}
 .nt .na .ns{background:var(--solid,var(--red));border-color:transparent;color:var(--on,#fff)}
 .nt .na .ns:disabled{opacity:.45;cursor:default}
 .nt .na .nd{margin-right:auto;color:#e5484d}
+
+/* Compact top card, heavier earnings amount */
+:root[data-theme] .top .card{padding:calc(8px*var(--den,1)) calc(10px*var(--den,1));row-gap:1px}
+:root[data-theme] .top{padding:calc(9px*var(--den,1))}
+.top .ico{width:26px;height:26px}
+.top .ico svg{width:18px;height:18px}
+:root[data-theme] .top .big{line-height:1.15;margin:0}
+:root[data-theme] .top .gold .big,:root[data-theme] .top #cur{font-family:'Montserrat Digits','Montserrat',system-ui,sans-serif;font-weight:900;font-size:calc(29px*var(--fs,1));letter-spacing:-.03em}
+:root[data-theme] .top #npa .exa{font-size:calc(14px*var(--fs,1));line-height:1.2}
+:root[data-top=spot][data-theme] .top{padding:0}
+:root[data-top=spot][data-theme] .top .card:first-child{min-height:124px;padding:calc(12px*var(--den,1)) 120px calc(10px*var(--den,1)) calc(20px*var(--den,1))}
+:root[data-top=spot][data-theme] .top .card:first-child::after{width:108px;height:118px}
+:root[data-top=spot][data-theme] .top .card+.card{padding:calc(10px*var(--den,1)) 0 calc(12px*var(--den,1))}
+:root[data-top=spot][data-theme] .top .gold #cur{font-size:calc(clamp(32px,10vw,46px)*var(--fs,1));margin:2px 0}
+:root[data-top=ticket][data-theme] .top .card{padding:calc(9px*var(--den,1)) 0}
+:root[data-top=ticket][data-theme] .top .gold #cur{font-size:calc(33px*var(--fs,1))}
+:root[data-top=count][data-theme] .top{padding:calc(12px*var(--den,1))}
+:root[data-top=count][data-theme] .top .gold #cur{font-size:calc(42px*var(--fs,1))}
+:root[data-top=count] .top .cnt{margin:calc(8px*var(--den,1)) 0 calc(10px*var(--den,1))!important}
