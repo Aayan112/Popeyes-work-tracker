@@ -46,3 +46,14 @@ var v=a.join(', ')||'Lateness, overtime, holiday pay';if(out.textContent!==v)out
 function mark(){var v=r.getAttribute('data-top')||'split';document.querySelectorAll('.tsl button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
 window.setTop=function(v){v!=='split'?r.setAttribute('data-top',v):r.removeAttribute('data-top');try{localStorage.setItem('wt-top',v)}catch(e){}mark();toast('Design saved','')};
 var l=document.querySelector('.hd img'),t=document.querySelector('.top');if(l)t.style.setProperty('--mark','url("'+l.src+'")');mark()})();
+
+// 3D card tilt, following the pointer (mouse hover or sideways finger drag)
+(function(){var c=document.querySelector('.top'),R=document.documentElement;
+function reset(){['--rx','--ry','--mx','--my'].forEach(function(p){c.style.removeProperty(p)})}
+c.addEventListener('pointermove',function(e){
+ if(R.getAttribute('data-top')!=='3d'||R.getAttribute('data-anim')==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches)return reset();
+ var r=c.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+ c.style.setProperty('--ry',(x-.5)*18+'deg');c.style.setProperty('--rx',(.5-y)*18+'deg');
+ c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+['pointerleave','pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,reset)});
+})();
