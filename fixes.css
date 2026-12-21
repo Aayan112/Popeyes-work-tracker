@@ -134,3 +134,24 @@ h4.w{margin:calc(8px*var(--den,1)) 0 0;font-size:calc(15px*var(--fs,1))}
 /* order ticket, light mode: outline sits on a wrapper so the torn-edge mask can't cut it off */
 .tkw{display:contents}
 :root[data-top=ticket][data-theme=light] .tkw{display:flow-root;filter:drop-shadow(1px 0 0 #cbae88) drop-shadow(-1px 0 0 #cbae88) drop-shadow(0 1px 0 #cbae88) drop-shadow(0 -1px 0 #cbae88) drop-shadow(0 4px 6px rgba(70,40,10,.12))}
+
+/* Per-day notes */
+.sf{flex-wrap:wrap;row-gap:4px}
+.sb .ic.nb{position:relative}
+.sb .ic.nb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sb .ic.nb.has{color:var(--red);border-color:var(--red)}
+.nb.has::after,.sh:has(.nb.has) .sd::after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.nb.has::after{top:-2px;right:-2px}
+.sh .sd{position:relative}
+.sh:has(.nb.has) .sd::after{top:7px;right:7px}
+dialog.nt{box-sizing:border-box;width:min(420px,calc(100% - 28px));margin:12vh auto auto;padding:18px;border:1px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);font:inherit}
+dialog.nt::backdrop{background:rgba(0,0,0,.5)}
+.nt h3{margin:0 0 2px}
+.nt small{display:block;color:var(--mu)}
+.nt textarea{box-sizing:border-box;width:100%;margin:12px 0 4px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--in);color:var(--tx);font:inherit;font-size:max(16px,1em);resize:vertical}
+.nt .nc{text-align:right}
+.nt .na{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.nt .na button{width:auto;margin:0;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+.nt .na .ns{background:var(--solid,var(--red));border-color:transparent;color:var(--on,#fff)}
+.nt .na .ns:disabled{opacity:.45;cursor:default}
+.nt .na .nd{margin-right:auto;color:#e5484d}
