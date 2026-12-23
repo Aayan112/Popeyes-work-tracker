@@ -31,8 +31,8 @@ a11y();
 })();
 // Shrink each top-card amount until it fits its card; wrap only if 13px is still too wide
 (function(){var els=[$('cur'),$('np')];
-function fit(){els.forEach(function(e){e.classList.remove('wrap');e.style.fontSize='';if(!e.clientWidth)return;var s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>13)e.style.setProperty('font-size',(s-=.5)+'px','important');if(e.scrollWidth>e.clientWidth)e.classList.add('wrap')})}
-var mo=new MutationObserver(fit);els.forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});
+function fit(){els.concat([].slice.call(document.querySelectorAll('.top #npa .exa'))).forEach(function(e){e.classList.remove('wrap');e.style.fontSize='';if(!e.clientWidth)return;var s=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&s>13)e.style.setProperty('font-size',(s-=.5)+'px','important');if(e.scrollWidth>e.clientWidth)e.classList.add('wrap')})}
+var mo=new MutationObserver(fit);els.concat($('npa')).forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});
 new ResizeObserver(fit).observe(document.querySelector('.top'));if(document.fonts)document.fonts.ready.then(fit);fit()})();
 // Closed row shows what is set inside, so nothing hidden affects pay unnoticed
 (function(){var m=document.querySelector('.more'),out=m.querySelector('small');

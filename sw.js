@@ -1,4 +1,4 @@
-const VERSION='wt-v21',SHELL=['./','index.html','styles.css','fonts.css','init.js','custom.js','assets.js','notes.js','app.js','fixes.js','fixes.css','spot-art.webp','supabase-config.js','supabase-sync.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const VERSION='wt-v23',SHELL=['./','index.html','styles.css','fonts.css','init.js','custom.js','assets.js','notes.js','app.js','fixes.js','fixes.css','spot-art.webp','supabase-config.js','supabase-sync.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

@@ -37,8 +37,8 @@ function render(){S.sh.forEach(r=>{if(r.col==null)r.col=1});$('norate').hidden=S
  const t=new Date(),td=`${t.getFullYear()}-${P2(t.getMonth()+1)}-${P2(t.getDate())}`,cs0=td.slice(0,8)+(+td.slice(8)<=15?'01':'16');
  const[y,m]=td.split('-').map(Number),pm=m===1?`${y-1}-12`:`${y}-${P2(m-1)}`,cand=[pm+'-16',td.slice(0,7)+'-01',td.slice(0,7)+'-16'];
  const np=cand.find(c=>per(c).pay>=td)||cand[2],pp=per(np);
- $('cur').textContent=M(sum(G[cs0]||[]));$('curp').textContent=`${md(cs0)} – ${md(per(cs0).end)}`;
- $('np').textContent=fd(pp.pay).replace(/, \d{4}/,'');$('npa').innerHTML=`<b class="exa">${M(sum(G[np]||[]))}</b>`+`<span class="for">Expected for ${md(np)} – ${md(per(np).end)}</span>`;
+ $('tdy').textContent=md(td);$('cur').textContent=M(sum(G[cs0]||[]));$('curp').textContent=`${md(cs0)} – ${md(per(cs0).end)}`;
+ $('np').textContent=fd(pp.pay).replace(/, \d{4}/,'');$('npa').innerHTML=`<b class="exa">${M(sum(G[np]||[]))}</b>`+`<span class="for"><i>Expected for </i>${md(np)} – ${md(per(np).end)}</span>`;
  if($('cbar')&&$('cday')&&$('cleft')){const t=document.querySelector('.top'),n=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5),left=n(td,pp.pay);const len=n(cs0,per(cs0).end)+1,day=Math.min(len,n(cs0,td)+1),bar=$('cbar');t.style.setProperty('--p',day/len);$('cday').textContent=`Day ${day} of ${len} in this cut-off`;bar.setAttribute('aria-valuemax',len);bar.setAttribute('aria-valuenow',day);bar.setAttribute('aria-valuetext',$('cday').textContent);$('cleft').textContent=left<=0?'Payday today':left===1?'1 day to go':left+' days to go'}
  $('list').innerHTML=Object.keys(G).sort().reverse().map(cs=>{const p=per(cs),a=G[cs];
   return `<button type="button" class="sm cocard" data-cs="${cs}" onclick="openCo('${cs}')" aria-label="Open cut-off ${coTitle(cs)}">${IC.cal}<div class="sx"><b>${coTitle(cs)}</b><small>Payday: ${md(p.pay)} · ${a.length} day${a.length===1?'':'s'} · ${+hrs(a).toFixed(2)} hrs</small></div><span class="pill">${M(sum(a))}${CO_GO}</span></button>`}).join('')||'<div class="card">No shifts yet.</div>';
